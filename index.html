@@ -321,11 +321,12 @@ small{color:#888}
 
 </div>
 <script>
-let surahs=JSON.parse(localStorage.getItem('surahs'))||[{name:'الفاتحة',ayat:7},{name:'الإخلاص',ayat:4},{name:'الفلق',ayat:5},{name:'الناس',ayat:6}];
-let teachers=JSON.parse(localStorage.getItem('teachers'))||[
-  {name:'Ms. Yasmin',image:'teacher1.png'},
-  {name:'Ms. Farah',image:'farah.png'}
-];
+if(localStorage.getItem('freshStartV1')!=='done'){
+  ['surahs','teachers','kids','results'].forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('freshStartV1','done');
+}
+let surahs=JSON.parse(localStorage.getItem('surahs'))||[];
+let teachers=JSON.parse(localStorage.getItem('teachers'))||[];
 teachers=teachers.map(t=>{
   if(typeof t==='string'){
     return {name:t,image:t.toLowerCase().includes('farah')?'farah.png':'teacher1.png'};
@@ -400,6 +401,7 @@ function renderAvatars(){
 function pick(el,sheet,i){document.querySelectorAll('#create .avatar').forEach(a=>a.classList.remove('sel'));el.classList.add('sel');selSheet=sheet;selIndex=i;kidGender.value=sheet==='boys'?'boy':'girl';}
 
 function chooseTeacherForKid(){
+  if(!teachers.length)return alert('دخلي معلمة الأول من إعدادات الحلقة 🧕');
   chooseTeacherText.textContent='اختاري المعلمة اللي هتسمع لـ '+currentKid.name+' دلوقتي';
   teacherChoices.innerHTML=teachers.map((t,i)=>`
     <div class="teacherChoice" onclick="selectTeacher(${i})">
@@ -417,7 +419,7 @@ function selectTeacher(i){
 }
 function createKid(){
   if(!kidName.value.trim())return alert('اكتب اسمك الأول يا بطل 😊');
-  currentKid={name:kidName.value.trim(),sheet:selSheet,index:selIndex,gender:kidGender.value,teacher:teachers[0].name};
+  currentKid={name:kidName.value.trim(),sheet:selSheet,index:selIndex,gender:kidGender.value,teacher:teachers[0]?teachers[0].name:''};
   const old=kids.findIndex(k=>k.name===currentKid.name);
   if(old>=0)kids[old]=currentKid;else kids.push(currentKid);
   save();chooseTeacherForKid();
@@ -591,7 +593,7 @@ function addTeacher(){
 }
 function renderTeacherSettings(){
   teacherImageSelections=teachers.map((t,i)=>teacherImageSelections[i]||t.image);
-  teacherSettings.innerHTML=teachers.map((t,i)=>`
+  teacherSettings.innerHTML=teachers.length?teachers.map((t,i)=>`
     <div class="settingRow">
       <input id="teacher-name-${i}" value="${t.name}" placeholder="اسم المعلمة">
       <p>اختاري صورتها</p>
@@ -600,7 +602,7 @@ function renderTeacherSettings(){
         <button class="saveSmall" onclick="saveTeacherEdit(${i})">حفظ التعديل ✅</button>
         <button class="deleteSmall" onclick="deleteTeacher(${i})">مسح المعلمة</button>
       </div>
-    </div>`).join('');
+    </div>`).join(''):'<p>لسه مفيش معلمات</p>';
   newTeacherImages.innerHTML=teacherImageChoicesHTML(newTeacherImage,'selectNewTeacherImage',null);
 }
 function saveTeacherEdit(i){
@@ -615,7 +617,6 @@ function saveTeacherEdit(i){
   alert('اتعدلت المعلمة ✅');
 }
 function deleteTeacher(i){
-  if(teachers.length<=1)return alert('لازم يفضل معلمة واحدة على الأقل');
   if(!confirm('متأكدة تمسحي '+teachers[i].name+'؟'))return;
   teachers.splice(i,1);
   teacherImageSelections.splice(i,1);
@@ -793,6 +794,42 @@ function exportExcel(){
 }
 save();
 renderAvatars();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyBdf7sjJFRys7cvnhEhYSkObvnNaPWUYNg",
+  authDomain: "quran-game-farah.firebaseapp.com",
+  projectId: "quran-game-farah",
+  storageBucket: "quran-game-farah.firebasestorage.app",
+  messagingSenderId: "690724750738",
+  appId: "1:690724750738:web:40c305d20fe1416661ed4b"
+});
+const cloudDoc = firebase.firestore().collection('app').doc('data');
+let applyingCloud = false, cloudReady = false;
+const localSave = save;
+save = function(){
+  localSave();
+  if(cloudReady && !applyingCloud)
+    cloudDoc.set({surahs, teachers, kids, results, updatedAt: Date.now()}).catch(e=>console.log(e));
+};
+cloudDoc.onSnapshot(snap => {
+  if(snap.exists){
+    const d = snap.data();
+    applyingCloud = true;
+    surahs = d.surahs || []; teachers = d.teachers || [];
+    kids = d.kids || []; results = d.results || [];
+    teacherImageSelections = teachers.map(t => t.image);
+    localSave(); renderAvatars(); showKids();
+    renderStudentsSheet(); fillReportDays(); renderReport();
+    renderSurahSettings(); renderTeacherSettings();
+    applyingCloud = false;
+  } else {
+    cloudDoc.set({surahs, teachers, kids, results, updatedAt: Date.now()});
+  }
+  cloudReady = true;
+}, e => console.log(e));
 </script>
 </body>
 </html>
