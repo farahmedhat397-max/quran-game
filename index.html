@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>حلقة أنس بن مالك 🏠</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:linear-gradient(180deg,#aee9ff,#fff7ae 60%,#ffd6f2);min-height:100vh;color:#333}
+img{max-width:100%}
+.wrap{width:100%;max-width:480px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:28px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.15);text-align:center;margin-top:14px;animation:pop .45s ease;max-width:100%}
+@keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes celebrateFall{0%{transform:translate3d(0,-30px,0) rotate(0deg) scale(.7);opacity:0}12%{opacity:1}50%{transform:translate3d(var(--sway),55vh,0) rotate(180deg) scale(1)}100%{transform:translate3d(calc(var(--sway) * -1),108vh,0) rotate(360deg) scale(.9);opacity:1}}
+@keyframes walkToDoor{0%{right:6%;bottom:4%;width:140px;opacity:1;transform:translateY(0)}20%{transform:translateY(-14px)}40%{transform:translateY(0)}60%{transform:translateY(-12px)}78%{right:38%;bottom:30%;width:76px;opacity:1;transform:translateY(0)}88%,100%{right:38%;bottom:30%;width:76px;opacity:0}}
+@keyframes fadeScene{0%,72%{opacity:1}88%,100%{opacity:0}}
+@keyframes insideIn{0%,78%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes bubbleIn{0%,55%{opacity:0;transform:scale(.5)}70%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes wandWave{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(10deg) translateY(-8px)}}
+@keyframes sparklePop{0%,100%{transform:scale(.45) rotate(0deg);opacity:.35}50%{transform:scale(1.15) rotate(35deg);opacity:1}}
+h1{font-size:34px;margin:6px;color:#ff6b9d;animation:wiggle 2s infinite}
+h2{color:#6c5ce7}
+button{border:0;border-radius:999px;padding:14px 22px;font-size:19px;font-weight:bold;cursor:pointer;margin:6px;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:.15s}
+button:hover{transform:scale(1.05)}button:active{transform:translateY(3px);box-shadow:none}
+.big{background:#ff6b9d;color:#fff;width:90%}
+.green{background:#2ed573;color:#fff}.blue{background:#54a0ff;color:#fff}.orange{background:#ffa502;color:#fff}.purple{background:#a55eea;color:#fff}
+input,select,textarea{width:90%;padding:14px;border-radius:16px;border:3px solid #ffd6f2;font-size:19px;text-align:center;margin:8px;font-family:inherit}
+textarea{min-height:82px;resize:vertical;text-align:right;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0}
+.avatar{background:#fff3fb;border:4px solid transparent;border-radius:18px;cursor:pointer;overflow:hidden;aspect-ratio:1/1.15}
+.avatar:hover{animation:bounce .5s infinite}
+.avatar.sel{border-color:#ff6b9d;transform:scale(1.1)}
+.sprite{width:100%;height:100%;background-repeat:no-repeat}
+.palace{width:100%;height:clamp(190px,34vh,300px);object-fit:contain;object-position:center;border-radius:22px;display:block;background:linear-gradient(180deg,#dff6ff,#fff7d6)}
+.stage{position:relative;height:clamp(440px,68vh,540px);border-radius:26px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.2);background:linear-gradient(180deg,#dff6ff,#fff7d6)}
+.layer{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center}
+.doorLayer{background-image:url('images/house.webp'),url('./images/house.webp'),url('Images/house.webp');animation:fadeScene 4.6s ease forwards}
+.insideLayer{background-image:url('images/inside.png'),url('./images/inside.png'),url('Images/inside.png');background-size:cover;animation:insideIn 4.6s ease forwards}
+.walkingKid{position:absolute;z-index:5;animation:walkToDoor 4.6s ease forwards;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+.walkingKid .sprite{aspect-ratio:1/1.15}
+.bubble{position:absolute;z-index:6;top:34%;right:16%;background:#fff;border-radius:20px;padding:10px 14px;font-weight:bold;font-size:17px;box-shadow:0 6px 14px rgba(0,0,0,.2);animation:bubbleIn 4.6s ease forwards}
+.bubble:after{content:'';position:absolute;bottom:-10px;right:34px;border:6px solid transparent;border-top-color:#fff}
+.teacherIn{position:absolute;z-index:5;bottom:92px;left:0;width:min(205px,46vw);animation:insideIn 4.6s ease forwards,floaty 2.4s 4.6s infinite}
+.teacherIn img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}
+.kidInside{position:absolute;z-index:5;bottom:92px;right:26px;width:min(96px,24vw);animation:insideIn 4.6s ease forwards,bounce 1.8s 4.6s infinite}
+.kidInside .sprite{aspect-ratio:1/1.15}
+.rooms{position:absolute;z-index:7;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:7px;max-height:132px;overflow-y:auto;padding:4px}
+.room{width:fit-content;border-radius:999px;padding:8px 15px;color:#fff;font-size:14px;line-height:1.25;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45);animation:slideUp .6s ease both;text-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}
+.room small{font-size:11px;font-weight:normal;opacity:.92}
+.room:active{transform:scale(.95)}.room.knocking{animation:shake .6s}
+.hearts{font-size:36px;letter-spacing:4px;animation:pulse 1s infinite}
+.ayah{background:#e8fff3;border:4px solid #2ed573;border-radius:22px;padding:14px;margin:12px 0}
+.ayah.done{opacity:.45;background:#eee;border-color:#bbb}
+.ayah.now{border-color:#ffa502;background:#fff8e6;animation:pulse 1.2s infinite}
+.sad{background:#ff6b81;color:#fff;padding:8px 16px;font-size:16px}
+.hidden{display:none}
+.teacherChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px;margin:16px 0}
+.teacherChoice{background:#FFF7FB;border:3px solid #FCE7F3;border-radius:22px;padding:10px;cursor:pointer}
+.teacherChoice:active{transform:scale(.97)}
+.teacherChoice img{width:100%;height:145px;object-fit:contain;display:block}
+.teacherChoice b{display:block;margin-top:7px;color:#831843}
+.resultScene{position:relative;overflow:hidden;border-radius:26px;padding:18px 8px 0;background:
+  radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 18px,transparent 19px),
+  radial-gradient(circle at 88% 14%,rgba(255,255,255,.9) 0 24px,transparent 25px),
+  radial-gradient(circle at 78% 34%,rgba(255,214,242,.9) 0 14px,transparent 15px),
+  radial-gradient(circle at 20% 42%,rgba(174,233,255,.9) 0 12px,transparent 13px),
+  linear-gradient(180deg,#BDEBFF 0%,#FFF3B0 58%,#FFD6F2 100%)}
+.resultScene:before{content:'';position:absolute;left:-30px;right:-30px;bottom:-58px;height:120px;background:#B8F1CC;border-radius:50% 50% 0 0;opacity:.9}
+.resultScene:after{content:'';position:absolute;inset:0;background-image:url('images/inside.png'),url('./images/inside.png'),url('Images/inside.png');background-size:cover;background-position:center;opacity:.18;pointer-events:none}
+.resultChars{position:relative;z-index:2;direction:ltr;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:300px}
+.char{width:min(132px,32vw);aspect-ratio:1/1.18;position:relative;animation:floaty 2.4s infinite;flex:0 0 auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18))}
+.char img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+.char.teacherBig{width:min(205px,48vw);height:min(295px,68vw);aspect-ratio:auto}
+.magicWand{position:relative;width:118px;height:118px;margin:2px auto 0;animation:pop .6s ease}
+.magicWand .wand{width:100%;height:100%;display:block;transform-origin:28% 78%;animation:wandWave 1.7s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(108,92,231,.28))}
+.magicWand .sparkle{position:absolute;width:24px;height:24px;animation:sparklePop 1.15s ease-in-out infinite;pointer-events:none}
+.magicWand .sparkle svg{width:100%;height:100%;display:block}
+.magicWand .s1{top:2px;right:8px}
+.magicWand .s2{top:24px;left:2px;width:18px;height:18px;animation-delay:.28s}
+.magicWand .s3{top:48px;right:-4px;width:17px;height:17px;animation-delay:.55s}
+.confetti{position:fixed;top:-30px;z-index:99;pointer-events:none;animation:celebrateFall 3.2s ease-in forwards;filter:drop-shadow(0 4px 5px rgba(0,0,0,.16))}
+.confetti svg{width:100%;height:100%;display:block}
+.points{background:#fff7ae;border:3px dashed #ffa502;border-radius:20px;padding:12px;font-size:21px;font-weight:bold;margin:12px 0}
+small{color:#888}
+.reportDate{background:#FCE7F3;border-radius:12px;padding:9px;margin:16px 0 6px;text-align:right}
+.reportChild{font-weight:bold;text-align:right;margin:12px 4px 2px}
+.reportEntry{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px 8px;border-bottom:1px solid #eee;padding:8px 4px;font-size:14px;text-align:right}
+.noteText{grid-column:1/-1;background:#FFF7ED;border-radius:10px;padding:7px 9px;color:#7C2D12;overflow-wrap:anywhere}
+.miniChar{width:54px;height:62px;overflow:hidden;border-radius:12px;background:#fff3fb;flex:0 0 auto}
+.level{display:inline-block;padding:3px 9px;border-radius:999px;background:#E8FFF3;color:#15803D;font-weight:bold;white-space:nowrap;font-size:12px}
+.studentCard{background:#FFF7FB;border:1px solid #FCE7F3;border-radius:20px;padding:12px;margin:10px 0;text-align:right;max-width:100%}
+.studentTop{display:flex;align-items:center;gap:12px}
+.studentInfo{flex:1;min-width:0}
+.nameLine{display:flex;align-items:center;flex-wrap:wrap;gap:7px;line-height:1.4}
+.nameLine b{font-size:18px}
+.genderWord{color:#666;font-size:14px}
+.studentStats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;text-align:center}
+.studentStats div{background:#fff;border-radius:14px;padding:7px 4px}
+.studentStats b{display:block;font-size:18px}
+.studentStats span{font-size:12px;color:#777}
+.detailsBtn{flex:1;padding:10px;font-size:15px;margin:0;background:#FCE7F3;color:#831843;box-shadow:none}
+.editBtn{flex:1;padding:10px;font-size:15px;margin:0;background:#E0F2FE;color:#075985;box-shadow:none}
+.deleteBtn{flex:1;padding:10px;font-size:15px;margin:0;background:#FEE2E2;color:#991B1B;box-shadow:none}
+.cardActions{display:flex;gap:8px;margin-top:10px}
+.studentDetails{display:none;margin-top:10px}
+.studentDetails.open{display:block}
+.detailDay{background:#FCE7F3;border-radius:10px;padding:7px 10px;margin:10px 0 4px;font-weight:bold}
+.detailEntry{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px 8px;border-bottom:1px solid #F3D7E6;padding:8px 4px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#FFF1F7;padding:6px;border-radius:999px;margin:12px 0 18px}
+.tabBtn{margin:0;padding:11px 3px;font-size:14px;background:transparent;color:#831843;box-shadow:none;white-space:nowrap}
+.tabBtn.on{background:#ff6b9d;color:#fff;box-shadow:0 4px 12px rgba(255,107,157,.35)}
+.settingsList{text-align:right}
+.settingRow{background:#FFF7FB;border:1px solid #FCE7F3;border-radius:18px;padding:12px;margin:10px 0}
+.settingRow input{width:100%;margin:5px 0;padding:11px;font-size:16px}
+.settingGrid{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.settingActions{display:flex;gap:8px}
+.saveSmall{flex:1;padding:10px;font-size:15px;margin:6px 0 0;background:#2ed573;color:#fff;box-shadow:none}
+.deleteSmall{flex:1;padding:10px;font-size:15px;margin:6px 0 0;background:#FEE2E2;color:#991B1B;box-shadow:none}
+.teacherImageGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
+.teacherImageChoice{background:#fff;border:4px solid transparent;border-radius:18px;padding:6px;cursor:pointer;overflow:hidden}
+.teacherImageChoice img{width:100%;height:118px;object-fit:contain;display:block}
+.teacherImageChoice.sel{border-color:#ff6b9d;transform:scale(1.04);background:#FFF1F7}
+.editPanel{background:#F0F9FF;border:1px solid #BAE6FD;border-radius:20px;padding:14px;margin:12px 0;text-align:center}
+.editPanel .grid{grid-template-columns:repeat(5,1fr);gap:7px}
+@media (max-width:600px){
+  .wrap{padding:8px}
+  .card{padding:13px;border-radius:22px;margin-top:9px}
+  h1{font-size:28px}
+  h2{font-size:22px}
+  button{font-size:17px;padding:12px 16px}
+  input,select,textarea{width:100%;font-size:17px}
+  .palace{height:42vw;min-height:170px}
+  .stage{height:min(560px,128vw);min-height:460px;border-radius:22px}
+  .teacherIn{width:47vw;bottom:104px}
+  .kidInside{width:25vw;right:18px;bottom:104px}
+  .bubble{font-size:14px;top:30%;right:10%;max-width:62vw}
+  .rooms{max-height:150px}
+  .room{font-size:13px;padding:7px 11px}
+  .grid{gap:6px}
+  .avatar{border-radius:13px;border-width:3px}
+  .teacherChoices{grid-template-columns:repeat(2,1fr);gap:9px}
+  .teacherChoice img{height:34vw;max-height:150px}
+  .resultChars{min-height:72vw;gap:4px}
+  .char{width:33vw}
+  .char.teacherBig{width:49vw;height:70vw}
+  .teacherImageGrid{gap:6px}
+  .teacherImageChoice img{height:27vw;max-height:118px}
+  .tabs{gap:3px;padding:4px}
+  .tabBtn{font-size:12px;padding:10px 1px}
+  .settingGrid{grid-template-columns:1fr 92px}
+  .cardActions{gap:6px}
+  .detailsBtn,.editBtn,.deleteBtn{font-size:14px;padding:9px 2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login" class="card">
+  <img class="palace" src="images/house.webp" onerror="imgFallback(this)">
+  <h1> حلقة أنس بن مالك </h1>
+  <p>أهلاً بكم يا كتاكيت  ⭐</p>
+  <button class="big green" onclick="show('create')">🌟 بطل/بطلة جديد</button>
+  <button class="big blue" onclick="showKids()">👦👧 أبطال الحلقة </button>
+  <div id="oldKids"></div><hr>
+  <button class="purple" onclick="show('setup')"> إعدادات الحلقة </button>
+</div>
+
+<div id="create" class="card hidden">
+  <h2>اختار شكلك يا بطل 🎨</h2>
+  <p>👦 أولاد</p><div class="grid" id="boys"></div>
+  <p>👧 بنات</p><div class="grid" id="girls"></div>
+  <input id="kidName" placeholder="اكتب اسمك هنا ✏️">
+  <select id="kidGender"><option value="boy">أنا ولد 👦</option><option value="girl">أنا بنت 👧</option></select>
+  <button class="big green" onclick="createKid()">يلا ندخل البيت 🚀</button>
+  <button onclick="show('login')">رجوع</button>
+</div>
+
+<div id="chooseTeacher" class="card hidden">
+  <h2>مين هتسمعلك دلوقتي؟ 🧕</h2>
+  <p id="chooseTeacherText"></p>
+  <div id="teacherChoices" class="teacherChoices"></div>
+  <button onclick="show('login')">رجوع</button>
+</div>
+
+<div id="home" class="hidden">
+  <div class="stage" id="stage">
+    <div class="layer insideLayer"></div>
+    <div class="layer doorLayer"></div>
+    <div class="bubble">السلام عليكم ورحمة الله وبركاته 👋</div>
+    <div class="walkingKid" id="walkingKid"></div>
+    <div class="teacherIn" id="teacherFace"></div>
+    <div class="kidInside" id="kidInside"></div>
+    <div class="rooms" id="rooms"></div>
+  </div>
+  <div class="card">
+    <h2 id="welcome"></h2>
+    <p>خبط والقي السلام علي اصحابك  🚪</p>
+    <button onclick="enterHome()">🔁 يلا نسمع تاني </button>
+    <button onclick="logout()">خروج 👋</button>
+  </div>
+</div>
+
+<div id="play" class="card hidden">
+  <div class="hearts" id="hearts"></div>
+  <div id="livesText"></div>
+  <div class="magicWand" aria-hidden="true">
+    <span class="sparkle s1"><svg viewBox="0 0 24 24"><path fill="#FFC107" d="M12 1l2.2 7.8L22 11l-7.8 2.2L12 21l-2.2-7.8L2 11l7.8-2.2z"/></svg></span>
+    <span class="sparkle s2"><svg viewBox="0 0 24 24"><path fill="#FF6B9D" d="M12 1l2.2 7.8L22 11l-7.8 2.2L12 21l-2.2-7.8L2 11l7.8-2.2z"/></svg></span>
+    <span class="sparkle s3"><svg viewBox="0 0 24 24"><path fill="#54A0FF" d="M12 1l2.2 7.8L22 11l-7.8 2.2L12 21l-2.2-7.8L2 11l7.8-2.2z"/></svg></span>
+    <svg class="wand" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="wandStick" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#6C5CE7"/>
+          <stop offset="1" stop-color="#FF6B9D"/>
+        </linearGradient>
+        <radialGradient id="wandStar" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stop-color="#FFF7AE"/>
+          <stop offset=".55" stop-color="#FFC107"/>
+          <stop offset="1" stop-color="#FF8A00"/>
+        </radialGradient>
+      </defs>
+      <path d="M28 96 L76 48" stroke="url(#wandStick)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M28 96 L76 48" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+      <circle cx="27" cy="97" r="9" fill="#6C5CE7"/>
+      <path fill="url(#wandStar)" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round" d="M84 8l7.2 17.2L109.5 27l-13.8 12.2 4 18.1L84 47.8l-15.7 9.5 4-18.1L58.5 27l18.3-1.8z"/>
+      <circle cx="78" cy="27" r="3" fill="#fff" opacity=".9"/>
+    </svg>
+  </div>
+  <h2 id="wizardText"></h2>
+  <div id="ayahs"></div>
+  <button onclick="backHome()">رجوع للبيت 🏠</button>
+</div>
+
+<div id="result" class="card hidden">
+  <div class="resultScene">
+    <div class="resultChars">
+      <div class="char teacherBig" id="resultTeacher"></div>
+      <div class="char" id="resultKid"></div>
+    </div>
+  </div>
+  <h2 id="resultText"></h2>
+  <div class="points" id="pointsBox"></div>
+  <div id="manualGrade" class="hidden">
+    <p>  الدرجة النهائية </p>
+    <input id="gradeInput" type="number" placeholder="الدرجة النهائية">
+  </div>
+  <p>ملحوظات</p>
+  <textarea id="noteInput" placeholder="اكتبي ملحوظة هنا لو حابة..."></textarea>
+  <button class="big green" onclick="saveResult()">حفظ ✅</button>
+</div>
+
+<div id="setup" class="card hidden">
+  <h2>🧕 إعدادات الحلقة</h2>
+
+  <div class="tabs">
+    <button id="tabReportsBtn" class="tabBtn on" onclick="showSetupTab('reports')">تقارير الطلبة</button>
+    <button id="tabTeachersBtn" class="tabBtn" onclick="showSetupTab('teachers')">المعلمات</button>
+    <button id="tabSurahsBtn" class="tabBtn" onclick="showSetupTab('surahs')">السور</button>
+  </div>
+
+  <div id="setupReports">
+    <h3>📋 شيت الطلبة</h3>
+    <div id="editKidPanel" class="editPanel hidden">
+      <h3>تعديل الطالب</h3>
+      <input id="editKidName" placeholder="اسم الطالب">
+      <select id="editKidGender"><option value="boy">ولد 👦</option><option value="girl">بنت 👧</option></select>
+      <p>اختاري صورته</p>
+      <p>👦 أولاد</p><div class="grid" id="editBoys"></div>
+      <p>👧 بنات</p><div class="grid" id="editGirls"></div>
+      <button class="big green" onclick="saveEditKid()">حفظ التعديل ✅</button>
+      <button onclick="closeEditKid()">إلغاء</button>
+    </div>
+    <div id="studentsSheet"></div>
+    <button class="big blue" onclick="exportStudents()">⬇️ تنزيل شيت الطلبة</button>
+    <hr>
+    <h3>📊 التقرير باليوم</h3>
+    <select id="reportDay" onchange="renderReport()"></select>
+    <div id="report"></div>
+    <button class="big purple" onclick="printReportDay()">🖨️ طباعة تقرير اليوم</button>
+    <button class="big orange" onclick="exportExcel()">⬇️ تنزيل تقرير إكسيل</button>
+  </div>
+
+  <div id="setupTeachers" class="hidden">
+    <h3>🧕 المعلمات الموجودين</h3>
+    <div id="teacherSettings" class="settingsList"></div>
+    <hr>
+    <h3>➕ إضافة معلمة</h3>
+    <input id="newTeacher" placeholder="اسم معلمة جديدة">
+    <p>اختاري صورتها</p>
+    <div id="newTeacherImages" class="teacherImageGrid"></div>
+    <button class="big blue" onclick="addTeacher()">➕ إضافة معلمة</button>
+  </div>
+
+  <div id="setupSurahs" class="hidden">
+    <h3>📖 السور الموجودة</h3>
+    <div id="surahSettings" class="settingsList"></div>
+    <hr>
+    <h3>➕ إضافة سورة</h3>
+    <input id="surahName" placeholder="اسم السورة، مثال: الفاتحة">
+    <input id="surahAyat" type="number" placeholder="عدد الآيات">
+    <button class="big green" onclick="addSurah()">➕ إضافة سورة</button>
+  </div>
+
+  <button onclick="show('login')">رجوع</button>
+</div>
+
+</div>
+<script>
+let surahs=JSON.parse(localStorage.getItem('surahs'))||[{name:'الفاتحة',ayat:7},{name:'الإخلاص',ayat:4},{name:'الفلق',ayat:5},{name:'الناس',ayat:6}];
+let teachers=JSON.parse(localStorage.getItem('teachers'))||[
+  {name:'Ms. Yasmin',image:'teacher1.png'},
+  {name:'Ms. Farah',image:'farah.png'}
+];
+teachers=teachers.map(t=>{
+  if(typeof t==='string'){
+    return {name:t,image:t.toLowerCase().includes('farah')?'farah.png':'teacher1.png'};
+  }
+  return {name:t.name,image:t.image||'teacher1.png'};
+});
+const TEACHER_IMAGES=['farah.png','teacher1.png','teacher2.png','teacher3.png','teacher4.png','teacher5.png'];
+let teacherImageSelections=teachers.map(t=>t.image);
+let newTeacherImage='teacher1.png';
+let kids=JSON.parse(localStorage.getItem('kids'))||[];
+let results=JSON.parse(localStorage.getItem('results'))||[];
+const colors=['#ff6b9d','#54a0ff','#2ed573','#ffa502','#a55eea','#ff6b81','#1dd1a1','#f368e0'];
+let selSheet='boys',selIndex=0,currentKid=null,currentSurah=null,lives=3,ayahNow=0,mistakes=0,finalPoints=0,bonus=0,currentAudio=null;
+let editingKidIndex=null,editSheet='boys',editIndex=0;
+
+const AUDIO={
+  boy:{salam:'public/audio/salam-boy.mp3',recite:'public/audio/recite-boy.mp3',excellent:'public/audio/excellent-boy.mp3',tryagain:'public/audio/tryagain-boy.mp3'},
+  girl:{salam:'public/audio/salam-girl.mp3',recite:'public/audio/recite-girl.mp3',excellent:'public/audio/excellent-girl.mp3',tryagain:'public/audio/tryagain-girl.mp3'}
+};
+function imgFallback(img){
+  const file=img.getAttribute('src').split('/').pop();
+  const tries=['images/'+file,'./images/'+file,'Images/'+file,'../images/'+file,file];
+  const step=Number(img.dataset.try||0)+1;
+  if(step<tries.length){
+    img.dataset.try=step;
+    img.src=tries[step];
+  }
+}
+function playRecord(type){
+  if(currentAudio)currentAudio.pause();
+  currentAudio=new Audio(AUDIO[currentKid.gender][type]);
+  currentAudio.play().catch(()=>alert('الريكورد مش شغال، اتأكدي من شيل المسافة قبل .mp3 ومن الاسم: '+AUDIO[currentKid.gender][type]));
+}
+function speakText(text){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ar-EG';u.rate=0.82;u.pitch=1.1;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));
+  if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function sprite(sheet,i){
+  const col=i%5,row=Math.floor(i/5);
+  const pos=(col*25)+'% '+(row*50)+'%';
+  return `<div class="sprite ${sheet}" style="background-image:url('images/${sheet}.png'),url('./images/${sheet}.png'),url('Images/${sheet}.png');background-size:500% 300%,500% 300%,500% 300%;background-position:${pos},${pos},${pos}"></div>`;
+}
+function teacherImage(name){
+  const teacher=teachers.find(t=>t.name===name)||teachers[0];
+  return 'images/'+(teacher?teacher.image:'teacher1.png');
+}
+function teacherHTML(name){
+  return `<img src="${teacherImage(name)}" onerror="imgFallback(this)">`;
+}
+function save(){localStorage.setItem('surahs',JSON.stringify(surahs));localStorage.setItem('teachers',JSON.stringify(teachers));localStorage.setItem('kids',JSON.stringify(kids));localStorage.setItem('results',JSON.stringify(results));}
+function show(id){
+  ['login','create','chooseTeacher','home','play','result','setup'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='setup'){renderStudentsSheet();fillReportDays();renderReport();renderSurahSettings();renderTeacherSettings();}
+}
+function showSetupTab(tab){
+  setupReports.classList.toggle('hidden',tab!=='reports');
+  setupTeachers.classList.toggle('hidden',tab!=='teachers');
+  setupSurahs.classList.toggle('hidden',tab!=='surahs');
+  tabReportsBtn.classList.toggle('on',tab==='reports');
+  tabTeachersBtn.classList.toggle('on',tab==='teachers');
+  tabSurahsBtn.classList.toggle('on',tab==='surahs');
+}
+
+function renderAvatars(){
+  boys.innerHTML=Array.from({length:15},(_,i)=>`<div class="avatar" onclick="pick(this,'boys',${i})">${sprite('boys',i)}</div>`).join('');
+  girls.innerHTML=Array.from({length:15},(_,i)=>`<div class="avatar" onclick="pick(this,'girls',${i})">${sprite('girls',i)}</div>`).join('');
+}
+function pick(el,sheet,i){document.querySelectorAll('#create .avatar').forEach(a=>a.classList.remove('sel'));el.classList.add('sel');selSheet=sheet;selIndex=i;kidGender.value=sheet==='boys'?'boy':'girl';}
+
+function chooseTeacherForKid(){
+  chooseTeacherText.textContent='اختاري المعلمة اللي هتسمع لـ '+currentKid.name+' دلوقتي';
+  teacherChoices.innerHTML=teachers.map((t,i)=>`
+    <div class="teacherChoice" onclick="selectTeacher(${i})">
+      <img src="images/${t.image}" onerror="imgFallback(this)">
+      <b>${t.name}</b>
+    </div>`).join('');
+  show('chooseTeacher');
+}
+function selectTeacher(i){
+  currentKid.teacher=teachers[i].name;
+  const kidIndex=kids.findIndex(k=>k.name===currentKid.name);
+  if(kidIndex>=0)kids[kidIndex].teacher=currentKid.teacher;
+  save();
+  enterHome();
+}
+function createKid(){
+  if(!kidName.value.trim())return alert('اكتب اسمك الأول يا بطل 😊');
+  currentKid={name:kidName.value.trim(),sheet:selSheet,index:selIndex,gender:kidGender.value,teacher:teachers[0].name};
+  const old=kids.findIndex(k=>k.name===currentKid.name);
+  if(old>=0)kids[old]=currentKid;else kids.push(currentKid);
+  save();chooseTeacherForKid();
+}
+function showKids(){oldKids.innerHTML=kids.length?kids.map((k,i)=>`<button class="orange" onclick="loginKid(${i})">${k.name} ⭐</button>`).join(''):'<p>لسه مفيش أطفال، اعمل طفل جديد 🌟</p>';}
+function loginKid(i){currentKid=kids[i];chooseTeacherForKid();}
+function logout(){currentKid=null;show('login');}
+function backHome(){show('home');renderRooms();}
+
+function enterHome(){
+  show('home');
+  const st=document.getElementById('stage');
+  const clone=st.cloneNode(true);st.replaceWith(clone);
+  document.getElementById('walkingKid').innerHTML=sprite(currentKid.sheet,currentKid.index);
+  document.getElementById('kidInside').innerHTML=sprite(currentKid.sheet,currentKid.index);
+  document.getElementById('teacherFace').innerHTML=teacherHTML(currentKid.teacher);
+  const hero=currentKid.gender==='girl'?'يا بطلة':'يا بطل';
+  welcome.innerHTML=`السلام عليكم ورحمة الله وبركاته ${hero} ${currentKid.name} 🌸<br><small>مع ${currentKid.teacher}</small>`;
+  renderRooms();
+  setTimeout(()=>playRecord('salam'),4200);
+}
+function renderRooms(){
+  document.getElementById('rooms').innerHTML=surahs.map((s,i)=>`<div class="room" style="background:${colors[i%colors.length]};animation-delay:${4.4+i*0.08}s" onclick="knock(this,${i})">${s.name} <small>• ${s.ayat} آيات</small></div>`).join('');
+}
+function knock(el,i){
+  el.classList.add('knocking');
+  setTimeout(()=>{currentSurah=surahs[i];lives=3;ayahNow=0;mistakes=0;show('play');renderPlay();playRecord('recite');},650);
+}
+function heartLoss(){return 3/currentSurah.ayat;}
+function renderPlay(){
+  const hero=currentKid.gender==='girl'?'أيتها البطلة':'أيها البطل';
+  wizardText.textContent=`سمع ${hero} سورة ${currentSurah.name} 📖`;
+  let h='';for(let i=0;i<3;i++)h+=lives>=i+0.75?'❤️':(lives>i+0.1?'💔':'🖤');
+  hearts.textContent=h;
+  livesText.innerHTML=`<small>كل غلطة تنقص ${heartLoss().toFixed(2)} قلب، عشان السورة ${currentSurah.ayat} آيات</small>`;
+  ayahs.innerHTML=Array.from({length:currentSurah.ayat},(_,i)=>`
+    <div class="ayah ${i<ayahNow?'done':i===ayahNow?'now':''}">
+      <b>الآية ${i+1} ⭐</b><br>
+      ${i===ayahNow?`<button class="green" onclick="answer(true)">✅</button>
+      <button class="sad" onclick="answer(false)">😢</button>`:i<ayahNow?'✔️':'🔒'}
+    </div>`).join('');
+}
+function answer(correct){
+  if(!correct){mistakes++;lives-=heartLoss();}
+  ayahNow++;
+  if(ayahNow>=currentSurah.ayat||lives<=0.01)return finish();
+  renderPlay();
+}
+function confetti(){
+  const shapes=[
+    '<svg viewBox="0 0 24 24"><path fill="COLOR" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+    '<svg viewBox="0 0 24 24"><path fill="COLOR" d="M12 21C6 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.8 4.5c1.7 0 3.3.9 4.2 2.3.9-1.4 2.5-2.3 4.2-2.3 2.6 0 4.8 1.9 4.8 4.8 0 3.9-3 7.2-9 11.7z"/></svg>',
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="COLOR"/><circle cx="9" cy="9" r="2.4" fill="#fff" opacity=".65"/></svg>'
+  ];
+  for(let wave=0;wave<2;wave++){
+    for(let i=0;i<18;i++){
+      const s=document.createElement('div');
+      const size=18+(i%3)*7;
+      s.className='confetti';
+      s.innerHTML=shapes[i%shapes.length].replace('COLOR',colors[i%colors.length]);
+      s.style.width=size+'px';
+      s.style.height=size+'px';
+      s.style.left=(3+i*5.3)+'%';
+      s.style.setProperty('--sway',((i%2?1:-1)*(18+(i%4)*8))+'px');
+      s.style.animationDelay=(wave*.55+(i%6)*.09)+'s';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),4300);
+    }
+  }
+}
+function finish(){
+  show('result');
+  resultTeacher.innerHTML=teacherHTML(currentKid.teacher);
+  const ayat=currentSurah.ayat;
+  bonus=mistakes===0?2:0;
+  finalPoints=Math.max(0,ayat-mistakes)+bonus;
+  const hero=currentKid.gender==='girl'?'ممتازة':'ممتاز';
+  let msg='';
+  if(mistakes<=2){
+    msg=`اللهم بارك، ${hero} يا ${currentKid.name}`;
+    manualGrade.classList.toggle('hidden',mistakes===0);
+    confetti();playRecord('excellent');
+  }else if(mistakes<=ayat*0.5){
+    msg=`جيد جداً يا ${currentKid.name}، حاول تقلل الغلطات`;
+    manualGrade.classList.remove('hidden');
+    speakText('جَيِّدٌ جِدًّا يَا '+currentKid.name+'، حَاوِلْ أَنْ تُقَلِّلَ الْأَخْطَاء');
+  }else{
+    msg=`جزاك الله خيراً إنك اجتهدت، بس اسمع الشيخ وابدأ سمعها تاني`;
+    manualGrade.classList.remove('hidden');
+    playRecord('tryagain');
+  }
+  resultKid.innerHTML=sprite(currentKid.sheet,currentKid.index);
+  resultText.textContent=msg;
+  pointsBox.innerHTML=`النقاط: ${Math.max(0,ayat-mistakes)} من ${ayat}`+(bonus?`<br>بونص: +${bonus}`:'')+`<br>مجموع النقاط: ${finalPoints}`;
+  gradeInput.value=finalPoints;
+  noteInput.value='';
+}
+function saveResult(){
+  let grade=manualGrade.classList.contains('hidden')?finalPoints:Number(gradeInput.value||finalPoints);
+  const now=new Date();
+  results.push({
+    kid:currentKid.name,teacher:currentKid.teacher,surah:currentSurah.name,
+    ayat:currentSurah.ayat,mistakes,bonus,points:finalPoints,grade,
+    note:noteInput.value.trim(),
+    date:now.toLocaleDateString('ar-EG')
+  });
+  save();
+  currentKid=null;
+  currentSurah=null;
+  show('login');
+}
+function addSurah(){
+  if(!surahName.value||!surahAyat.value)return alert('اكتبي اسم السورة وعدد الآيات');
+  surahs.push({name:surahName.value.trim(),ayat:Number(surahAyat.value)});save();
+  alert('اتضافت سورة '+surahName.value+' 🎉');surahName.value='';surahAyat.value='';
+  renderSurahSettings();
+}
+function renderSurahSettings(){
+  surahSettings.innerHTML=surahs.length?surahs.map((s,i)=>`
+    <div class="settingRow">
+      <div class="settingGrid">
+        <input id="surah-name-${i}" value="${s.name}" placeholder="اسم السورة">
+        <input id="surah-ayat-${i}" type="number" value="${s.ayat}" placeholder="الآيات">
+      </div>
+      <div class="settingActions">
+        <button class="saveSmall" onclick="saveSurahEdit(${i})">حفظ التعديل ✅</button>
+        <button class="deleteSmall" onclick="deleteSurah(${i})">مسح السورة</button>
+      </div>
+    </div>`).join(''):'<p>لسه مفيش سور</p>';
+}
+function saveSurahEdit(i){
+  const name=document.getElementById('surah-name-'+i).value.trim();
+  const ayat=Number(document.getElementById('surah-ayat-'+i).value);
+  if(!name||!ayat)return alert('اكتبي اسم السورة وعدد الآيات');
+  const oldName=surahs[i].name;
+  surahs[i]={name,ayat};
+  results.forEach(r=>{if(r.surah===oldName)r.surah=name;});
+  save();renderSurahSettings();renderStudentsSheet();renderReport();
+  alert('اتعدلت سورة '+name+' ✅');
+}
+function deleteSurah(i){
+  if(!confirm('متأكدة تمسحي سورة '+surahs[i].name+'؟'))return;
+  surahs.splice(i,1);
+  save();renderSurahSettings();
+}
+function teacherImageChoicesHTML(selected,onclickName,index){
+  return TEACHER_IMAGES.map(image=>`
+    <div class="teacherImageChoice ${selected===image?'sel':''}" onclick="${onclickName}(${index===null?'':index+','}'${image}',this)">
+      <img src="images/${image}" onerror="imgFallback(this)">
+    </div>`).join('');
+}
+function selectTeacherImage(i,image,el){
+  teacherImageSelections[i]=image;
+  el.parentElement.querySelectorAll('.teacherImageChoice').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function selectNewTeacherImage(image,el){
+  newTeacherImage=image;
+  el.parentElement.querySelectorAll('.teacherImageChoice').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function addTeacher(){
+  if(!newTeacher.value.trim())return alert('اكتبي اسم المعلمة');
+  teachers.push({
+    name:newTeacher.value.trim(),
+    image:newTeacherImage
+  });
+  teacherImageSelections.push(newTeacherImage);
+  save();renderTeacherSettings();
+  alert('اتضافت المعلمة 🧕');newTeacher.value='';
+}
+function renderTeacherSettings(){
+  teacherImageSelections=teachers.map((t,i)=>teacherImageSelections[i]||t.image);
+  teacherSettings.innerHTML=teachers.map((t,i)=>`
+    <div class="settingRow">
+      <input id="teacher-name-${i}" value="${t.name}" placeholder="اسم المعلمة">
+      <p>اختاري صورتها</p>
+      <div class="teacherImageGrid">${teacherImageChoicesHTML(teacherImageSelections[i],'selectTeacherImage',i)}</div>
+      <div class="settingActions">
+        <button class="saveSmall" onclick="saveTeacherEdit(${i})">حفظ التعديل ✅</button>
+        <button class="deleteSmall" onclick="deleteTeacher(${i})">مسح المعلمة</button>
+      </div>
+    </div>`).join('');
+  newTeacherImages.innerHTML=teacherImageChoicesHTML(newTeacherImage,'selectNewTeacherImage',null);
+}
+function saveTeacherEdit(i){
+  const name=document.getElementById('teacher-name-'+i).value.trim();
+  if(!name)return alert('اكتبي اسم المعلمة');
+  const oldName=teachers[i].name;
+  teachers[i]={name,image:teacherImageSelections[i]};
+  kids.forEach(k=>{if(k.teacher===oldName)k.teacher=name;});
+  results.forEach(r=>{if(r.teacher===oldName)r.teacher=name;});
+  if(currentKid&&currentKid.teacher===oldName)currentKid.teacher=name;
+  save();renderTeacherSettings();renderStudentsSheet();
+  alert('اتعدلت المعلمة ✅');
+}
+function deleteTeacher(i){
+  if(teachers.length<=1)return alert('لازم يفضل معلمة واحدة على الأقل');
+  if(!confirm('متأكدة تمسحي '+teachers[i].name+'؟'))return;
+  teachers.splice(i,1);
+  teacherImageSelections.splice(i,1);
+  save();renderTeacherSettings();
+}
+function resultDate(r){
+  const raw=String(r.date||r.dateTime||'من غير تاريخ');
+  const match=raw.match(/[٠-٩0-9]{1,4}[\/.-][٠-٩0-9]{1,2}[\/.-][٠-٩0-9]{1,4}/);
+  return match?match[0]:raw.split(/[،,]/)[0].trim();
+}
+function kidStats(name){
+  const mine=results.filter(r=>r.kid===name);
+  const points=mine.reduce((sum,r)=>sum+(r.points||0),0);
+  const ayat=mine.reduce((sum,r)=>sum+(r.ayat||0),0);
+  const mistakes=mine.reduce((sum,r)=>sum+(r.mistakes||0),0);
+  const ratio=ayat?Math.max(0,1-(mistakes/ayat)):0;
+  let level='جديد';
+  if(mine.length&&ratio>=.9)level='ممتاز';
+  else if(mine.length&&ratio>=.75)level='متقدم';
+  else if(mine.length&&ratio>=.5)level='متوسط';
+  else if(mine.length)level='محتاج مراجعة';
+  return {count:mine.length,points,level};
+}
+function noteHTML(r){
+  return r.note?`<span class="noteText">ملحوظة: ${r.note}</span>`:'';
+}
+function studentDetailsHTML(name){
+  const mine=[...results].reverse().filter(r=>r.kid===name);
+  if(!mine.length)return '<p>لسه مسمعش أي سورة</p>';
+  const grouped={};
+  mine.forEach(r=>{
+    const day=resultDate(r);
+    if(!grouped[day])grouped[day]=[];
+    grouped[day].push(r);
+  });
+  let html='';
+  Object.keys(grouped).forEach(day=>{
+    html+=`<div class="detailDay">📅 ${day}</div>`;
+    grouped[day].forEach(r=>{
+      html+=`<div class="detailEntry"><span>سورة ${r.surah}</span><span>${r.ayat} آيات</span><span>${r.mistakes} خطأ</span><span>${r.points} نقطة</span><span>الدرجة ${r.grade}</span>${noteHTML(r)}</div>`;
+    });
+  });
+  return html;
+}
+function toggleStudentDetails(index,btn){
+  const box=document.getElementById('student-details-'+index);
+  box.classList.toggle('open');
+  btn.textContent=box.classList.contains('open')?'اقفلي التفاصيل':'التفاصيل';
+}
+function renderEditAvatars(){
+  editBoys.innerHTML=Array.from({length:15},(_,i)=>`<div class="avatar ${editSheet==='boys'&&editIndex===i?'sel':''}" onclick="pickEdit('boys',${i})">${sprite('boys',i)}</div>`).join('');
+  editGirls.innerHTML=Array.from({length:15},(_,i)=>`<div class="avatar ${editSheet==='girls'&&editIndex===i?'sel':''}" onclick="pickEdit('girls',${i})">${sprite('girls',i)}</div>`).join('');
+}
+function pickEdit(sheet,i){
+  editSheet=sheet;editIndex=i;
+  editKidGender.value=sheet==='boys'?'boy':'girl';
+  renderEditAvatars();
+}
+function openEditKid(index){
+  editingKidIndex=index;
+  const k=kids[index];
+  editSheet=k.sheet;editIndex=k.index;
+  editKidName.value=k.name;
+  editKidGender.value=k.gender;
+  renderEditAvatars();
+  editKidPanel.classList.remove('hidden');
+  editKidPanel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeEditKid(){
+  editingKidIndex=null;
+  editKidPanel.classList.add('hidden');
+}
+function saveEditKid(){
+  if(editingKidIndex===null)return;
+  const name=editKidName.value.trim();
+  if(!name)return alert('اكتبي اسم الطالب');
+  const oldName=kids[editingKidIndex].name;
+  kids[editingKidIndex]={
+    ...kids[editingKidIndex],
+    name,
+    gender:editKidGender.value,
+    sheet:editSheet,
+    index:editIndex
+  };
+  results.forEach(r=>{if(r.kid===oldName)r.kid=name;});
+  if(currentKid&&currentKid.name===oldName)currentKid=kids[editingKidIndex];
+  save();closeEditKid();renderStudentsSheet();fillReportDays();renderReport();
+  alert('اتعدل الطالب ✅');
+}
+function deleteKid(index){
+  const name=kids[index].name;
+  if(!confirm('متأكدة تمسحي '+name+' وكل تقاريره؟'))return;
+  kids.splice(index,1);
+  results=results.filter(r=>r.kid!==name);
+  if(currentKid&&currentKid.name===name)currentKid=null;
+  save();closeEditKid();renderStudentsSheet();fillReportDays();renderReport();
+}
+function renderStudentsSheet(){
+  if(!kids.length){studentsSheet.innerHTML='<p>لسه مفيش طلبة متسجلين</p>';return;}
+  studentsSheet.innerHTML=kids.map((k,index)=>{
+    const s=kidStats(k.name);
+    return `<div class="studentCard">
+      <div class="studentTop">
+        <div class="miniChar">${sprite(k.sheet,k.index)}</div>
+        <div class="studentInfo">
+          <div class="nameLine">
+            <b>${k.name}</b>
+            <span class="genderWord">${k.gender==='girl'?'بنت':'ولد'}</span>
+            <span class="level">${s.level}</span>
+          </div>
+        </div>
+      </div>
+      <div class="studentStats">
+        <div><b>${s.count}</b><span>سورة</span></div>
+        <div><b>${s.points}</b><span>نقطة</span></div>
+      </div>
+      <div class="cardActions">
+        <button class="detailsBtn" onclick="toggleStudentDetails(${index},this)">التفاصيل</button>
+        <button class="editBtn" onclick="openEditKid(${index})">تعديل</button>
+        <button class="deleteBtn" onclick="deleteKid(${index})">مسح</button>
+      </div>
+      <div class="studentDetails" id="student-details-${index}">${studentDetailsHTML(k.name)}</div>
+    </div>`;
+  }).join('');
+}
+function reportDays(){
+  return [...new Set([...results].reverse().map(resultDate))];
+}
+function fillReportDays(){
+  const days=reportDays();
+  const current=reportDay.value;
+  reportDay.innerHTML=days.length?days.map(d=>`<option value="${d}">${d}</option>`).join(''):'<option value="">لسه مفيش أيام</option>';
+  if(days.includes(current))reportDay.value=current;
+}
+function renderReport(){
+  const day=reportDay.value;
+  const dayResults=[...results].reverse().filter(r=>resultDate(r)===day);
+  if(!dayResults.length){report.innerHTML='<p>لسه مفيش نتائج في اليوم ده</p>';return;}
+  const grouped={};
+  dayResults.forEach(r=>{
+    if(!grouped[r.kid])grouped[r.kid]=[];
+    grouped[r.kid].push(r);
+  });
+  let html=`<div class="reportDate"><b>📅 ${day}</b></div>`;
+  Object.keys(grouped).forEach(kid=>{
+    const stats=kidStats(kid);
+    html+=`<div class="reportChild">${kid} • المستوى: ${stats.level}</div>`;
+    grouped[kid].forEach(r=>{
+      html+=`<div class="reportEntry"><span>سورة ${r.surah}</span><span>${r.ayat} آيات</span><span>${r.mistakes} خطأ</span><span>${r.points} نقطة</span><span>الدرجة ${r.grade}</span>${noteHTML(r)}</div>`;
+    });
+  });
+  report.innerHTML=html;
+}
+function printReportDay(){
+  const day=reportDay.value;
+  if(!day)return alert('اختاري يوم الأول');
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير ${day}</title>
+  <style>body{font-family:sans-serif;padding:24px;color:#222}h1{text-align:center;color:#831843}.reportDate{background:#FCE7F3;border-radius:12px;padding:10px;margin:16px 0 6px}.reportChild{font-weight:bold;margin:14px 4px 2px}.reportEntry{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;border-bottom:1px solid #ddd;padding:8px 4px}.noteText{grid-column:1/-1;background:#FFF7ED;border-radius:10px;padding:7px 9px;color:#7C2D12}</style>
+  </head><body><h1>تقرير بيت القرآن</h1>${report.innerHTML}<script>window.onload=function(){window.print()}<\/script></body></html>`);
+  win.document.close();
+}
+function exportStudents(){
+  let csv='\uFEFFالطالب,النوع,الشخصية,رقم الشخصية,المستوى,عدد السور,مجموع النقاط\n'+kids.map(k=>{
+    const s=kidStats(k.name);
+    return [k.name,k.gender==='girl'?'بنت':'ولد',k.sheet,k.index+1,s.level,s.count,s.points].join(',');
+  }).join('\n');
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='students-sheet.csv';a.click();
+}
+function exportExcel(){
+  const day=reportDay.value;
+  const rows=results.filter(r=>resultDate(r)===day);
+  let csv='\uFEFFالتاريخ,الطفل,السورة,عدد الآيات,الغلطات,بونص,مجموع النقاط,الدرجة النهائية,ملحوظات\n'+rows.map(r=>[resultDate(r),r.kid,r.surah,r.ayat,r.mistakes,r.bonus||0,r.points,r.grade,'"'+String(r.note||'').replaceAll('"','""')+'"'].join(',')).join('\n');
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='quran-report-'+day.replaceAll('/','-')+'.csv';a.click();
+}
+save();
+renderAvatars();
+</script>
+</body>
+</html>
