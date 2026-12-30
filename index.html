@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>دار النوران 🏠</title>
-<link rel="icon" type="image/png" href="images/star.png">
-<link rel="apple-touch-icon" href="images/star.png">
+<link rel="icon" type="image/png" href="images/quran-app.png">
+<link rel="apple-touch-icon" href="images/quran-app.png">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff6b9d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -342,7 +343,7 @@ let currentHalaqaId=Number(localStorage.getItem('currentHalaqaId'))||halaqat[0].
 let currentHalaqa=halaqat.find(h=>h.id===currentHalaqaId)||halaqat[0];
 let surahs=currentHalaqa.surahs,teachers=currentHalaqa.teachers,kids=currentHalaqa.kids,results=currentHalaqa.results;
 let pendingHalaqaImage='';
-const TEACHER_IMAGES=['farah.pngteacher1.png','teacher2.png','teacher3.png','teacher4.png','teacher5.png','teacher6.png','teacher7.png','teacher8.png','teacher9.png'];
+const TEACHER_IMAGES=['farah.png','teacher1.png','teacher2.png','teacher3.png','teacher4.png','teacher5.png','teacher6.png','teacher7.png','teacher8.png','teacher9.png'];
 let teacherImageSelections=teachers.map(t=>t.image);
 let newTeacherImage='teacher1.png';
 const colors=['#ff6b9d','#54a0ff','#2ed573','#ffa502','#a55eea','#ff6b81','#1dd1a1','#f368e0'];
