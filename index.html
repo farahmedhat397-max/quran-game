@@ -34,6 +34,9 @@ img{max-width:100%}
 @keyframes sparklePop{0%,100%{transform:scale(.45) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(35deg);opacity:1}}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes knockAnim{0%,100%{transform:rotate(0)}10%{transform:rotate(-5deg) translateY(-5px)}20%{transform:rotate(0)}30%{transform:rotate(-5deg) translateY(-5px)}40%,90%{transform:rotate(0)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg) translateY(4px)}30%{transform:rotate(12deg)}45%{transform:rotate(-10deg) translateY(3px)}60%{transform:rotate(8deg)}75%{transform:rotate(-5deg)}}
+@keyframes cloudDrift{0%{transform:translateX(-14px)}100%{transform:translateX(14px)}}
+@keyframes tearFall{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(46px);opacity:0}}
 h1{font-size:34px;margin:22px 6px 6px;color:#ff6b9d;font-weight:800}
 .appTitle{display:flex;align-items:center;justify-content:center;gap:10px}
 .titleIcon{width:60px;height:60px;object-fit:contain;animation:floaty 1.8s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
@@ -159,13 +162,12 @@ small{color:#888}
 .plusBtn{background:#2ed573;color:#fff}
 .minusBtn{background:#FEE2E2;color:#991B1B}
 .svgBig{width:64px;height:64px;display:block;margin:auto;animation:bounce 1.6s infinite;filter:drop-shadow(0 5px 5px rgba(0,0,0,.25))}
-.extraHero{width:170px;display:block;margin:0 auto;mix-blend-mode:multiply;animation:bounce 1.7s ease-in-out infinite}
+.extraHero{width:170px;display:block;margin:0 auto;animation:bounce 1.7s ease-in-out infinite}
 .extraIconImg{width:52px;height:52px;object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply;animation:floaty 1.8s ease-in-out infinite}
 .sadHeart{width:150px;display:none;margin:6px auto;mix-blend-mode:multiply;animation:shake .7s ease-in-out infinite}
 .sadHeart.show{display:block}
 .genderPick{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:90%;margin:10px auto}
-.genderBtn{margin:0;padding:14px 6px;background:#FFF7FB;border:4px solid #FCE7F3;color:#831843;box-shadow:none}
-.genderBtn{border-radius:24px}
+.genderBtn{margin:0;padding:14px 6px;background:#FFF7FB;border:4px solid #FCE7F3;color:#831843;box-shadow:none;border-radius:24px}
 .genderBtn img{height:120px;object-fit:contain;display:block;margin:0 auto 4px;mix-blend-mode:multiply;animation:floaty 1.8s ease-in-out infinite}
 .genderBtn.sel{border-color:#ff6b9d;background:#FFF1F7;transform:scale(1.04)}
 .genderBtn.sel img{animation:bounce .7s ease-in-out infinite}
@@ -177,6 +179,47 @@ small{color:#888}
 .attBtn{margin:0;padding:10px 18px;font-size:16px;box-shadow:none;background:#F3F4F6;color:#6B7280}
 .attBtn.on{background:#2ed573;color:#fff}
 .attBtn.off{background:#FEE2E2;color:#991B1B}
+.strongWrap{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.teamCol{border-radius:24px;padding:10px 6px}
+.teamCol.boysCol{background:#E0F2FE}
+.teamCol.girlsCol{background:#FCE7F3}
+.teamCol h3{margin:4px 0}
+.teamNames{font-size:13px;color:#555;min-height:34px}
+.ladder{position:relative;height:300px;margin:8px 2px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#BDEBFF,#FFF7D6)}
+.stairsImg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:88%;object-fit:contain;object-position:bottom}
+.ladder .teamImg{position:absolute;width:84px;height:84px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 16px rgba(0,0,0,.25);margin-left:-42px;transition:left .7s cubic-bezier(.34,1.56,.64,1),bottom .7s cubic-bezier(.34,1.56,.64,1);animation:floaty 1.6s ease-in-out infinite;z-index:2}
+.stepNum{font-weight:800;font-size:20px}
+.giftImg{width:210px;display:none;margin:8px auto;mix-blend-mode:multiply;cursor:pointer;animation:bounce .8s ease-in-out infinite}
+.giftImg.show{display:block}
+.levelBox{background:#FFF7FB;border:3px solid #FCE7F3;border-radius:22px;padding:14px;margin:12px 0;text-align:right;animation:slideUp .45s ease both}
+.levelBox b{color:#831843;font-size:19px}
+.surahChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.surahChip{padding:9px 15px;border-radius:999px;background:#fff;border:3px solid #FCE7F3;cursor:pointer;font-weight:800;transition:.15s}
+.surahChip.sel{background:#54a0ff;border-color:#54a0ff;color:#fff;transform:scale(1.06)}
+.ropeScene{position:relative;direction:ltr;height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#8ED8FF 0%,#CDEFFF 55%,#FFF3C4 100%);box-shadow:inset 0 0 0 4px #fff}
+.ropeScene .sun{position:absolute;top:14px;right:18px;font-size:46px;animation:floaty 2.4s ease-in-out infinite}
+.ropeScene .cloud{position:absolute;font-size:52px;opacity:.95;animation:cloudDrift 3.2s ease-in-out infinite alternate}
+.cliff{position:absolute;bottom:0;width:74px;height:150px;background:linear-gradient(180deg,#8BC34A 0 22px,#A1887F 22px,#795548);border-radius:18px 18px 0 0}
+.cliff.left{left:0;border-radius:0 22px 0 0}
+.cliff.right{right:0;border-radius:22px 0 0 0}
+.post{position:absolute;bottom:138px;width:12px;height:52px;background:#8D6E63;border-radius:6px;z-index:2}
+.post.left{left:52px}.post.right{right:52px}
+.ropeSvg{position:absolute;left:0;right:0;bottom:96px;width:100%;height:110px;z-index:1}
+.flagMark{position:absolute;z-index:2;font-size:26px;transform:translateX(-50%);transition:.3s}
+.flagMark.done{filter:grayscale(0);transform:translateX(-50%) scale(1.25)}
+.ropeKid{position:absolute;z-index:3;width:92px;height:118px;margin-left:-46px;transition:left 1.3s ease-in-out,bottom 1.3s ease-in-out;transform-origin:50% 100%}
+.ropeKid .sprite{aspect-ratio:440/560}
+.ropeKid.wobbling{animation:wobble .9s ease-in-out}
+.ropeKid .dirty{position:absolute;inset:auto 0 -6px 0;text-align:center;font-size:30px;display:none}
+.ropeKid.isDirty .dirty{display:block}
+.ropeKid .tear{position:absolute;top:34px;font-size:20px;display:none;animation:tearFall 1s ease-in infinite}
+.ropeKid.crying .tear{display:block}
+.reviewBigKid{position:relative;width:170px;height:216px;margin:6px auto}
+.reviewBigKid .sprite{aspect-ratio:440/560}
+.reviewBigKid .dirty{position:absolute;inset:auto 0 -8px 0;text-align:center;font-size:44px;display:none}
+.reviewBigKid.isDirty .dirty{display:block}
+.reviewBigKid .tear{position:absolute;top:56px;font-size:28px;display:none;animation:tearFall 1s ease-in infinite}
+.reviewBigKid.crying .tear{display:block}
 @media (max-width:600px){
 .wrap{padding:8px}.card{padding:13px;border-radius:22px;margin-top:9px}
 h1{font-size:28px}h2{font-size:22px}button{font-size:17px;padding:12px 16px}
@@ -190,6 +233,10 @@ input,select,textarea{width:100%;font-size:17px}
 .tabs{gap:3px;padding:4px}.tabBtn{font-size:11px;padding:10px 1px}
 .settingGrid{grid-template-columns:1fr 92px}
 .genderPick{width:100%}
+.ladder{height:260px}
+.ladder .teamImg{width:72px;height:72px;margin-left:-36px}
+.ropeScene{height:310px}
+.ropeKid{width:80px;height:102px;margin-left:-40px}
 }
 </style>
 </head>
@@ -229,10 +276,10 @@ input,select,textarea{width:100%;font-size:17px}
   <p>بنات</p><div class="grid" id="girls"></div>
   <input id="kidName" placeholder="اكتب اسمك هنا ✏️" autocomplete="off">
   <div class="genderPick">
-        <button type="button" id="genderBoyBtn" class="genderBtn sel" onclick="pickGender('boy')">
+    <button type="button" id="genderBoyBtn" class="genderBtn sel" onclick="pickGender('boy')">
       <img src="images/boy.png" alt="">أنا ولد
     </button>
-        <button type="button" id="genderGirlBtn" class="genderBtn" onclick="pickGender('girl')">
+    <button type="button" id="genderGirlBtn" class="genderBtn" onclick="pickGender('girl')">
       <img src="images/girl.png" alt="">أنا بنت
     </button>
   </div>
@@ -263,14 +310,60 @@ input,select,textarea{width:100%;font-size:17px}
     <div class="gameBlock" style="background:linear-gradient(135deg,#ff6b9d,#ffa502)" onclick="enterHome()">
       <span id="iconHifz"></span><b>الحفظ</b><small>اخبط على الباب وسمع السورة</small>
     </div>
-    <div class="gameBlock" style="background:linear-gradient(135deg,#54a0ff,#a55eea);opacity:.75" onclick="alert('لعبة المراجعة جاية قريبًا 🏃')">
-      <span id="iconReview"></span><b>المراجعة</b><small>قريبًا...</small>
+    <div class="gameBlock" style="background:linear-gradient(135deg,#54a0ff,#a55eea)" onclick="openReviewSetup()">
+      <span id="iconReview"></span><b>المراجعة</b><small>امشي على الحبل وعدي المراحل</small>
     </div>
     <div class="gameBlock" style="background:linear-gradient(135deg,#2ed573,#1dd1a1)" onclick="openExtra()">
       <span id="iconExtra"></span><b>نقاط إضافية</b><small>مكافآت وعقاب</small>
     </div>
+    <div class="gameBlock" style="background:linear-gradient(135deg,#f368e0,#54a0ff)" onclick="openStrong()">
+      <span id="iconStrong"></span><b>مين أقوى؟</b><small>فريق الولاد ضد فريق البنات</small>
+    </div>
   </div>
   <button onclick="show('login')">رجوع</button>
+</div>
+
+<div id="reviewSetup" class="card hidden">
+  <h2>🪢 لعبة المراجعة</h2>
+  <p id="reviewSetupText"></p>
+  <p>عدد المراحل</p>
+  <input id="reviewLevelsCount" type="number" min="1" max="10" value="3">
+  <button class="big blue" onclick="renderReviewBoxes()">اعملي المراحل 🎚️</button>
+  <div id="reviewBoxes"></div>
+  <button class="big green" onclick="startReview()">يلا نبدأ المشي على الحبل 🚀</button>
+  <br><button onclick="showGames()">رجوع للألعاب 🎮</button>
+</div>
+
+<div id="reviewPlay" class="card hidden">
+  <h2 id="reviewTitle"></h2>
+  <div class="hearts" id="reviewHearts"></div>
+  <div id="reviewLivesText"></div>
+  <div class="ropeScene" id="ropeScene">
+    <div class="sun">☀️</div>
+    <div class="cloud" style="top:26px;left:8%">☁️</div>
+    <div class="cloud" style="top:64px;left:58%;animation-delay:1s">☁️</div>
+    <div class="cloud" style="bottom:18px;left:34%;animation-delay:.5s">☁️</div>
+    <div class="cliff left"></div><div class="cliff right"></div>
+    <div class="post left"></div><div class="post right"></div>
+    <svg class="ropeSvg" viewBox="0 0 500 110" preserveAspectRatio="none"><path d="M58 8 Q250 118 442 8" fill="none" stroke="#8D6E63" stroke-width="7" stroke-linecap="round"/></svg>
+    <div id="reviewFlags"></div>
+    <div class="ropeKid" id="ropeKid"><span id="ropeKidSprite"></span><span class="dirty">💨🟤</span><span class="tear" style="left:18px">💧</span><span class="tear" style="right:18px;animation-delay:.4s">💧</span></div>
+  </div>
+  <h2 id="reviewSurahsText"></h2>
+  <p>كل ما يغلط نقصي من قلوبه، خلي بالك هيقع من على الحبل 🙈</p>
+  <button class="orange" onclick="reviewLoseHeart(0.5)">نقص نص قلب 💔</button>
+  <button class="orange" onclick="reviewLoseHeart(1)">نقص قلب 🖤</button>
+  <br>
+  <button class="big green" id="reviewPassBtn" onclick="reviewPass()">عدى المرحلة ✅</button>
+  <br><button onclick="showGames()">رجوع للألعاب 🎮</button>
+</div>
+
+<div id="reviewResult" class="card hidden">
+  <h2 id="reviewResultTitle"></h2>
+  <div class="reviewBigKid" id="reviewBigKid"><span id="reviewBigSprite"></span><span class="dirty">💨🟤💨</span><span class="tear" style="left:34px">💧</span><span class="tear" style="right:34px;animation-delay:.4s">💧</span></div>
+  <div id="reviewResultList"></div>
+  <div class="points"><div id="reviewTotalText"></div></div>
+  <button class="big green" onclick="saveReviewResult()">حفظ ✅</button>
 </div>
 
 <div id="extra" class="card hidden">
@@ -285,6 +378,35 @@ input,select,textarea{width:100%;font-size:17px}
     <button class="big green" onclick="savePunishNote()">حفظ تفاصيل العقاب ✅</button>
   </div>
   <button onclick="showGames()">رجوع للألعاب 🎮</button>
+</div>
+
+<div id="strongScreen" class="card hidden">
+  <h2>🏆 مين أقوى؟</h2>
+  <div class="strongWrap">
+    <div class="teamCol boysCol">
+      <h3>💙 فريق الولاد</h3>
+      <div class="teamNames" id="boysNames"></div>
+      <div class="ladder"><img class="stairsImg" src="images/stairs.png" alt=""><img class="teamImg" id="boysImg" src="images/boys-team.png" alt=""></div>
+      <div class="stepNum" id="boysStep"></div>
+      <button class="blue" onclick="moveStrong('boys',1)">كسبوا ⬆️</button>
+      <button class="minusBtn" onclick="moveStrong('boys',-1)">عقاب ⬇️</button>
+    </div>
+    <div class="teamCol girlsCol">
+      <h3>💗 فريق البنات</h3>
+      <div class="teamNames" id="girlsNames"></div>
+      <div class="ladder"><img class="stairsImg" src="images/stairs.png" alt=""><img class="teamImg" id="girlsImg" src="images/girls-team.png" alt=""></div>
+      <div class="stepNum" id="girlsStep"></div>
+      <button style="background:#ff6b9d;color:#fff" onclick="moveStrong('girls',1)">كسبوا ⬆️</button>
+      <button class="minusBtn" onclick="moveStrong('girls',-1)">عقاب ⬇️</button>
+    </div>
+  </div>
+  <h2 id="strongWinner"></h2>
+  <div style="position:relative;width:240px;margin:70px auto 0">
+    <img id="winnerImg" style="position:absolute;left:calc(50% - 59px);top:-62px;width:118px;height:118px;object-fit:cover;border-radius:50%;border:5px solid #FFC93C;background:#fff;box-shadow:0 10px 22px rgba(0,0,0,.25);display:none;animation:bounce .8s ease-in-out infinite;z-index:2" alt="">
+    <img id="giftImg" class="giftImg" src="images/gift.png" alt="" onclick="openGift()">
+  </div>
+  <button class="orange" onclick="resetStrong()">🔁 لعبة جديدة</button>
+  <br><button onclick="showGames()">رجوع للألعاب 🎮</button>
 </div>
 
 <div id="home" class="hidden">
@@ -421,7 +543,7 @@ if(!halaqat||!halaqat.length){
 halaqat.forEach(h=>{h.surahs=h.surahs||[];h.teachers=fixTeachers(h.teachers);h.kids=h.kids||[];h.results=h.results||[];h.image=h.image||'';h.extra=h.extra||[];h.extraNotes=h.extraNotes||[];});
 let currentHalaqaId=Number(localStorage.getItem('currentHalaqaId'))||halaqat[0].id;
 let currentHalaqa=halaqat.find(h=>h.id===currentHalaqaId)||halaqat[0];
-let surahs=currentHalaqa.surahs,teachers=currentHalaqa.teachers,kids=currentHalaqa.kids,results=currentHalaqa.results,extra=currentHalaqa.extra||[],extraNotes=currentHalaqa.extraNotes||[],attendance=currentHalaqa.attendance||[];
+let surahs=currentHalaqa.surahs,teachers=currentHalaqa.teachers,kids=currentHalaqa.kids,results=currentHalaqa.results,extra=currentHalaqa.extra||[],extraNotes=currentHalaqa.extraNotes||[],attendance=currentHalaqa.attendance||[],strong=currentHalaqa.strong||null;
 let pendingHalaqaImage='';
 const TEACHER_IMAGES=['farah.png','teacher1.png','teacher2.png','teacher3.png','teacher4.png','teacher5.png','teacher6.png','teacher7.png','teacher8.png','teacher9.png'];
 let teacherImageSelections=teachers.map(t=>t.image);
@@ -434,7 +556,7 @@ const AUDIO={
   girl:{salam:'public/audio/salam-girl.mp3',recite:'public/audio/recite-girl.mp3',excellent:'public/audio/excellent-girl.mp3',tryagain:'public/audio/tryagain-girl.mp3'}
 };
 function imgFallback(img){
-  if(img.src.startsWith('data:'))return;
+  if(img.src.startsWith('data:'))return;[STRIPPED]
   const file=img.getAttribute('src').split('/').pop();
   const tries=['images/'+file,'./images/'+file,'Images/'+file,file];
   const step=Number(img.dataset.try||0)+1;
@@ -498,7 +620,7 @@ function teacherHTML(name){
 }
 function save(){
   currentHalaqa.surahs=surahs;currentHalaqa.teachers=teachers;
-  currentHalaqa.kids=kids;currentHalaqa.results=results;currentHalaqa.extra=extra;currentHalaqa.extraNotes=extraNotes;currentHalaqa.attendance=attendance;
+  currentHalaqa.kids=kids;currentHalaqa.results=results;currentHalaqa.extra=extra;currentHalaqa.extraNotes=extraNotes;currentHalaqa.attendance=attendance;currentHalaqa.strong=strong;
   try{
     localStorage.setItem('halaqat',JSON.stringify(halaqat));
     localStorage.setItem('currentHalaqaId',currentHalaqaId);
@@ -506,7 +628,7 @@ function save(){
 }
 function setHalaqa(h){
   currentHalaqa=h;currentHalaqaId=h.id;
-  surahs=h.surahs;teachers=h.teachers;kids=h.kids;results=h.results;extra=h.extra||[];extraNotes=h.extraNotes||[];attendance=h.attendance||[];
+  surahs=h.surahs;teachers=h.teachers;kids=h.kids;results=h.results;extra=h.extra||[];extraNotes=h.extraNotes||[];attendance=h.attendance||[];strong=h.strong||null;
   teacherImageSelections=teachers.map(t=>t.image);
   document.getElementById('halaqaTitle').textContent=h.name;
   halaqaPhoto.dataset.try=0;
@@ -516,7 +638,7 @@ function renderHalaqat(){
   halaqaList.innerHTML=halaqat.map(h=>`
     <div class="halaqaRow">
       <button class="big blue" onclick="openHalaqa(${h.id})">${h.image?`<img src="${h.image}" class="halaqaThumb" alt="">`:'<span class="halaqaThumb"></span>'}<span class="halaqaName">${h.name}</span></button>
-      ${halaqat.length>1?`<button class="halaqaDel" onclick="deleteHalaqa(${h.id})">مسح</button>`:''}
+      <button class="halaqaDel" onclick="deleteHalaqa(${h.id})">مسح</button>
     </div>`).join('');
 }
 function showHalaqat(){renderHalaqat();show('halaqat');}
@@ -535,10 +657,12 @@ function deleteHalaqa(id){
   const h=halaqat.find(x=>x.id===id);
   if(!confirm('متأكدة تمسحي '+h.name+' وكل الداتا بتاعتها؟'))return;
   halaqat=halaqat.filter(x=>x.id!==id);
+  if(!halaqat.length)
+    halaqat=[{id:Date.now(),name:'حلقة جديدة',image:'',surahs:[],teachers:[],kids:[],results:[],extra:[],extraNotes:[],attendance:[],strong:null}];
   setHalaqa(halaqat[0]);save();renderHalaqat();
 }
 function show(id){
-  ['halaqat','login','create','attendanceScreen','chooseTeacher','games','extra','home','play','result','setup'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  ['halaqat','login','create','attendanceScreen','chooseTeacher','games','reviewSetup','reviewPlay','reviewResult','extra','strongScreen','home','play','result','setup'].forEach(x=>document.getElementById(x).classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
   if(id==='setup'){renderStudentsSheet();fillReportDays();renderReport();renderSurahSettings();renderTeacherSettings();}
 }
@@ -969,7 +1093,7 @@ function renderReport(){
   dayResults.forEach(r=>{(grouped[r.kid]=grouped[r.kid]||[]).push(r);});
   dayExtra.forEach(e=>{(grouped[e.kid]=grouped[e.kid]||[]);});
   let html=`<div class="reportDate"><b>📅 ${day}</b></div>`;
-    const presentThatDay=kids.filter(k=>attendance.some(a=>a.kid===k.name&&resultDate(a)===day)).map(k=>k.name);
+  const presentThatDay=kids.filter(k=>attendance.some(a=>a.kid===k.name&&resultDate(a)===day)).map(k=>k.name);
   if(presentThatDay.length){
     const absentThatDay=kids.filter(k=>!presentThatDay.includes(k.name)).map(k=>k.name);
     html+=`<div class="reportChild">✅ الحاضرين (${presentThatDay.length}): ${presentThatDay.join('، ')}`+
@@ -1015,14 +1139,6 @@ function exportExcel(){
       '"'+String(r.note||'').replaceAll('"','""')+'"'].join(',')).join('\n')+
     (extraRows.length?'\n'+extraRows.map(e=>[resultDate(e),e.kid,'نقاط إضافية: '+e.label,'','','',e.points,'',''].join(',')).join('\n'):''));
 }
-function svgIcon(name){
-  const icons={
-    door:`<svg class="svgBig" viewBox="0 0 64 64"><path d="M14 58V14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v44" fill="#fff"/><path d="M20 58V16a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v42" fill="#FFD6F2"/><circle cx="38" cy="34" r="3.5" fill="#FF6B9D"/><path d="M8 58h48" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
-    run:`<svg class="svgBig" viewBox="0 0 64 64"><circle cx="40" cy="10" r="7" fill="#FFE082"/><path d="M36 20l-8 12 8 8-4 16M28 32l-12 4M36 40l12 6 2 12M34 24l12-6" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    star:`<svg class="svgBig" viewBox="0 0 64 64"><path fill="#FFF176" stroke="#FFB300" stroke-width="3" d="M32 4l7.6 16.6L58 23l-13.5 12.4L48 54 32 45l-16 9 3.5-18.6L6 23l18.4-2.4z"/><circle cx="26" cy="30" r="2.6" fill="#333"/><circle cx="38" cy="30" r="2.6" fill="#333"/><path d="M26 37q6 5 12 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
-  };
-  return icons[name]||icons.star;
-}
 const EXTRA_ITEMS=[
   {icon:'images/apple.png',label:'جاب أكل صحي',points:2},
   {icon:'images/rules.png',label:'التزم بآداب الحلقة',points:2},
@@ -1031,9 +1147,10 @@ const EXTRA_ITEMS=[
   {icon:'images/naughty.png',label:'كان مشاغب',points:-2}
 ];
 function renderGameIcons(){
-  iconHifz.innerHTML=svgIcon('door');
-  iconReview.innerHTML=svgIcon('run');
-  iconExtra.innerHTML=svgIcon('star');
+  iconHifz.innerHTML='<img src="images/hifz-icon.png" style="width:150px;height:110px;object-fit:contain;animation:bounce 1.6s infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))" alt="">';
+  iconReview.innerHTML='<img src="images/review-icon.png" style="width:170px;height:110px;object-fit:contain;animation:bounce 1.6s infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))" alt="">';
+  iconExtra.innerHTML='<img src="images/extra-star.png" style="width:120px;height:110px;object-fit:contain;animation:bounce 1.6s infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))" alt="">';
+  iconStrong.innerHTML='<img src="images/strong-icon.png" style="width:170px;height:110px;object-fit:contain;animation:bounce 1.6s infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))" alt="">';
 }
 function showGames(){
   gamesTitle.textContent='أهلاً يا '+currentKid.name+' 👋';
@@ -1101,6 +1218,189 @@ function savePunishNote(){
   save();renderExtra();
   alert('اتحفظت تفاصيل العقاب واتقفل العقاب لليوم ده 🔒');
 }
+
+function teamKids(gender){
+  return kids.filter(k=>k.gender===gender&&isPresent(k.name));
+}
+function openStrong(){
+  if(!attendanceStarted())return alert('سجلي حضور النهارده الأول عشان الفرق تتقسم ✅');
+  if(!strong||strong.date!==todayDate())
+    strong={date:todayDate(),boys:0,girls:0,winner:'',giftOpened:false};
+  save();renderStrong();show('strongScreen');
+}
+function renderStrong(){
+  boysNames.textContent=teamKids('boy').map(k=>k.name).join('، ')||'مفيش ولاد حاضرين';
+  girlsNames.textContent=teamKids('girl').map(k=>k.name).join('، ')||'مفيش بنات حاضرين';
+  boysImg.style.bottom=(3+strong.boys*6.8)+'%';
+  boysImg.style.left=(10+strong.boys*8)+'%';
+  girlsImg.style.bottom=(3+strong.girls*6.8)+'%';
+  girlsImg.style.left=(10+strong.girls*8)+'%';
+  boysStep.textContent='السلمة '+strong.boys+' من ١٠';
+  girlsStep.textContent='السلمة '+strong.girls+' من ١٠';
+  strongWinner.textContent=strong.winner?
+    (strong.winner==='boys'?'🎉 فريق الولاد كسبوا! دوسوا على بوكس الهدايا':'🎉 فريق البنات كسبوا! دوسوا على بوكس الهدايا'):'';
+  giftImg.classList.toggle('show',!!strong.winner);
+  giftImg.src=strong.giftOpened?'images/gift-open.png':'images/gift.png';
+  winnerImg.style.display=strong.giftOpened?'block':'none';
+  if(strong.winner)winnerImg.src=strong.winner==='boys'?'images/boys-team.png':'images/girls-team.png';
+}
+function moveStrong(team,dir){
+  if(strong.winner)return;
+  strong[team]=Math.max(0,Math.min(10,strong[team]+dir));
+  if(strong[team]>=10)strong.winner=team;
+  save();renderStrong();
+}
+function candyRain(){
+  const items=['images/candy1.png','images/candy2.png','images/star3d.png'];
+  for(let i=0;i<45;i++){
+    const s=document.createElement('img');
+    s.src=items[i%3];
+    s.style.cssText='position:fixed;top:-90px;z-index:999;pointer-events:none;left:'+(Math.random()*94)+'vw;width:'+(42+Math.random()*38)+'px;transition:transform '+(2.4+Math.random()*1.6)+'s ease-in';
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{s.style.transform='translateY(115vh) rotate('+(Math.random()*540-270)+'deg)';});
+    setTimeout(()=>s.remove(),4300);
+  }
+}
+function openGift(){
+  if(!strong.winner||strong.giftOpened)return;
+  strong.giftOpened=true;
+  const winners=teamKids(strong.winner==='boys'?'boy':'girl');
+  winners.forEach(k=>extra.push({kid:k.name,teacher:currentKid?currentKid.teacher:'',
+    label:'لعبة مين أقوى',points:3,date:todayDate()}));
+  save();renderStrong();candyRain();confetti();
+  alert('🎁 كل واحد في الفريق الكسبان أخد ٣ نقاط من لعبة مين أقوى');
+}
+function resetStrong(){
+  if(!confirm('تبدأي لعبة مين أقوى من الأول؟'))return;
+  strong={date:todayDate(),boys:0,girls:0,winner:'',giftOpened:false};
+  save();renderStrong();
+}
+
+let review=null;
+function openReviewSetup(){
+  if(!surahs.length)return alert('دخلي سور الأول من إعدادات الحلقة 📖');
+  reviewSetupText.textContent='المراجعة بتاعة '+currentKid.name+'، اختاري عدد المراحل والسور اللي في كل مرحلة';
+  reviewBoxes.innerHTML='';
+  show('reviewSetup');
+  renderReviewBoxes();
+}
+function renderReviewBoxes(){
+  const n=Math.max(1,Math.min(10,Number(reviewLevelsCount.value)||1));
+  reviewLevelsCount.value=n;
+  reviewBoxes.innerHTML=Array.from({length:n},(_,i)=>`
+    <div class="levelBox" style="animation-delay:${i*0.08}s">
+      <b>🚩 المرحلة ${i+1}</b>
+      <div class="surahChips" id="reviewLevel-${i}">
+        ${surahs.map(s=>`<span class="surahChip" onclick="this.classList.toggle('sel')">${s.name}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function startReview(){
+  const n=Math.max(1,Math.min(10,Number(reviewLevelsCount.value)||1));
+  const levels=[];
+  for(let i=0;i<n;i++){
+    const box=document.getElementById('reviewLevel-'+i);
+    if(!box)return alert('دوسي اعملي المراحل الأول 🎚️');
+    const chosen=[...box.querySelectorAll('.surahChip.sel')].map(c=>c.textContent);
+    if(!chosen.length)return alert('اختاري سورة واحدة على الأقل في المرحلة '+(i+1));
+    levels.push({surahs:chosen,lives:3,points:null});
+  }
+  review={levels,idx:0,dirty:0};
+  ropeKidSprite.innerHTML=sprite(currentKid.sheet,currentKid.index);
+  ropeKid.classList.remove('isDirty','crying','wobbling');
+  show('reviewPlay');
+  renderReview();
+}
+function reviewPos(f){
+  ropeKid.style.left=(12+f*76)+'%';
+  ropeKid.style.bottom=(168-Math.sin(Math.PI*f)*62)+'px';
+}
+function renderReview(){
+  const lv=review.levels[review.idx];
+  reviewTitle.textContent='🪢 المرحلة '+(review.idx+1)+' من '+review.levels.length;
+  let h='';
+  for(let i=0;i<3;i++)h+=lv.lives>=i+1?'❤️':(lv.lives>=i+0.5?'💔':'🖤');
+  reviewHearts.textContent=h;
+  reviewLivesText.innerHTML='<small>باقي '+lv.lives+' من ٣ قلوب في المرحلة دي</small>';
+  reviewSurahsText.textContent='سمع '+lv.surahs.map(s=>'سورة '+s).join(' و ');
+  reviewPassBtn.textContent=review.idx===review.levels.length-1?'عدى آخر مرحلة 🏁':'عدى المرحلة ✅';
+  reviewFlags.innerHTML=review.levels.map((l,i)=>{
+    const f=(i+1)/review.levels.length;
+    const bottom=168-Math.sin(Math.PI*f)*62;
+    return `<span class="flagMark ${l.points!==null?'done':''}" style="left:${12+f*76}%;bottom:${bottom+6}px">${l.points===null?'🚩':(l.points>0?'⭐':'💨')}</span>`;
+  }).join('');
+  reviewPos(review.idx/review.levels.length);
+  ropeKid.classList.toggle('isDirty',review.dirty>0);
+  ropeKid.classList.toggle('crying',review.dirty===review.levels.length);
+}
+function reviewLoseHeart(n){
+  const lv=review.levels[review.idx];
+  if(lv.lives<=0)return;
+  lv.lives=Math.max(0,lv.lives-n);
+  ropeKid.classList.remove('wobbling');
+  void ropeKid.offsetWidth;
+  ropeKid.classList.add('wobbling');
+  if(lv.lives<=0)alert('💨 وقع من على الحبل في المرحلة دي، سورها هتبقى إعادة، بس هيكمل باقي المراحل');
+  renderReview();
+}
+function reviewPass(){
+  const lv=review.levels[review.idx];
+  lv.points=lv.lives;
+  if(lv.lives<=0)review.dirty++;
+  if(review.idx<review.levels.length-1){
+    review.idx++;
+    renderReview();
+    confetti();
+  }else{
+    renderReview();
+    setTimeout(finishReview,1400);
+  }
+}
+function finishReview(){
+  const total=review.levels.reduce((s,l)=>s+l.points,0);
+  const perfect=review.levels.every(l=>l.lives===3);
+  review.bonus=perfect?1:0;
+  review.total=total+review.bonus;
+  const allFell=review.dirty===review.levels.length;
+  reviewResultTitle.textContent=allFell
+    ?'💨 وقع في كل المراحل يا '+currentKid.name+'، معلش حاول تاني'
+    :(perfect?'🏆 اللهم بارك يا '+currentKid.name+'، عدى الحبل كله من غير ولا غلطة!'
+      :'🎉 وصل لآخر الحبل يا '+currentKid.name);
+  reviewBigSprite.innerHTML=sprite(currentKid.sheet,currentKid.index);
+  reviewBigKid.classList.toggle('isDirty',review.dirty>0);
+  reviewBigKid.classList.toggle('crying',allFell);
+  reviewResultList.innerHTML=review.levels.map((l,i)=>`
+    <div class="detailEntry">
+      <span>🚩 مرحلة ${i+1}</span>
+      <span>${l.surahs.map(s=>'سورة '+s).join('، ')}</span>
+      <span>${l.points>0?'⭐ '+l.points+' نقطة':'💨 إعادة'}</span>
+    </div>`).join('');
+  reviewTotalText.innerHTML='مجموع النقاط: '+total+' ⭐'+
+    (review.bonus?'<br>مكافأة من غير ولا غلطة: +١ ⭐<br>المجموع كله: '+review.total+' ⭐':'');
+  show('reviewResult');
+  if(!allFell){confetti();candyRain();}
+  if(perfect)playRecord('excellent');
+}
+function saveReviewResult(){
+  review.levels.forEach((l,i)=>{
+    const ayat=l.surahs.reduce((s,name)=>{
+      const found=surahs.find(x=>x.name===name);
+      return s+(found?found.ayat:0);
+    },0);
+    const isLast=i===review.levels.length-1;
+    results.push({kid:currentKid.name,teacher:currentKid.teacher,
+      surah:'مراجعة مرحلة '+(i+1)+': '+l.surahs.join('، '),
+      ayat,mistakes:3-l.lives,bonus:isLast?review.bonus:0,
+      points:l.points+(isLast?review.bonus:0),
+      grade:l.points+(isLast?review.bonus:0),
+      note:l.points>0?'':'إعادة، وقع من على الحبل في المرحلة دي',
+      date:todayDate()});
+  });
+  attendance=attendance.filter(a=>!(a.kid===currentKid.name&&resultDate(a)===todayDate()));
+  attendance.push({kid:currentKid.name,date:todayDate(),present:true});
+  save();currentKid=null;review=null;showKids();show('login');
+}
+
 save();renderAvatars();setHalaqa(currentHalaqa);showHalaqat();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1127,7 +1427,7 @@ cloudDoc.onSnapshot(snap=>{
     const d=snap.data();
     if(d.halaqat&&d.halaqat.length){
       applyingCloud=true;halaqat=d.halaqat;
-      halaqat.forEach(h=>{h.surahs=h.surahs||[];h.teachers=fixTeachers(h.teachers);h.kids=h.kids||[];h.results=h.results||[];h.image=h.image||'';h.extra=h.extra||[];h.extraNotes=h.extraNotes||[];h.attendance=h.attendance||[];});
+      halaqat.forEach(h=>{h.surahs=h.surahs||[];h.teachers=fixTeachers(h.teachers);h.kids=h.kids||[];h.results=h.results||[];h.image=h.image||'';h.extra=h.extra||[];h.extraNotes=h.extraNotes||[];h.attendance=h.attendance||[];h.strong=h.strong||null;});
       setHalaqa(halaqat.find(h=>h.id===currentHalaqaId)||halaqat[0]);
       localSave();renderAvatars();renderHalaqat();showKids();
       renderStudentsSheet();fillReportDays();renderReport();
